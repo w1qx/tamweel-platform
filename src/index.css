@@ -1,0 +1,341 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Arabic:wght@400;500;600;700&display=swap');
+/* ===== CSS Custom Properties ===== */
+:root {
+  /* Colors (True Staging Palette) */
+  --color-cream: #F5EFEB;
+  --color-black: #111111;
+  --color-peach: #F1B497;
+  --color-peach-dark: #DEA083;
+  --color-grey: #8B8986;
+
+  /* Re-mapping to semantic roles to minimize breaking changes in existing components */
+  --color-bg: var(--color-cream);
+  --color-bg-alt: #F1E9E2; /* Slightly darker cream for cards/sections */
+  --color-dark: var(--color-black);
+  
+  --color-primary: var(--color-black);
+  --color-primary-light: #222222;
+  --color-primary-lighter: #333333;
+  
+  --color-accent: var(--color-peach);
+  --color-accent-light: #F4C4AE;
+  --color-accent-lighter: #F8D8C9;
+  --color-accent-pale: rgba(241, 180, 151, 0.1);
+
+  --color-white: #FFFFFF;
+  --color-text: var(--color-black);
+  --color-text-secondary: #555555;
+  --color-text-light: var(--color-grey);
+  --color-border: #E8DDDB;
+  --color-border-light: #EBE0DE;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #111111 0%, #222222 100%);
+  --gradient-hero: linear-gradient(180deg, #F5EFEB 0%, #F1E9E2 100%);
+  --gradient-card: linear-gradient(145deg, #FFFFFF 0%, #F5EFEB 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(245,239,235,0.9) 0%, rgba(245,239,235,0.6) 100%);
+  --gradient-cta: linear-gradient(135deg, #111111 0%, #222222 100%);
+  --gradient-sky: none;
+
+  /* Typography */
+  --font-family-body: 'IBM Plex Arabic', sans-serif;
+  --font-family-serif: 'IBM Plex Arabic', serif;
+  
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  
+  /* Massive Typography matching True Staging H1s */
+  --font-size-huge: clamp(3rem, 8vw, 6rem);
+  --font-size-hero: clamp(4rem, 12vw, 10rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
+  --space-4: 1rem;     --space-5: 1.25rem;  --space-6: 1.5rem;
+  --space-8: 2rem;     --space-10: 2.5rem;  --space-12: 3rem;
+  --space-16: 4rem;    --space-20: 5rem;    --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Shadows - Flat & Sharp aesthetic for True Staging */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 4px 30px rgba(0,0,0,0.05);
+  --shadow-xl: 0 8px 40px rgba(0,0,0,0.08);
+  --shadow-card: none;
+  --shadow-card-hover: 0 4px 20px rgba(0,0,0,0.05);
+  --shadow-float: 0 20px 60px rgba(0,0,0,0.1);
+
+  /* Border Radius - True Staging has fewer rounded corners on cards, mostly pill buttons */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --transition-slow: 600ms cubic-bezier(0.165, 0.84, 0.44, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ===== Global Reset ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  color: var(--color-black);
+  background-color: var(--color-cream);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-base);
+}
+
+ul, ol { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ===== Huge Typography Classes ===== */
+.ts-heading {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-huge);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+.ts-hero-heading {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-hero);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-8);
+  white-space: nowrap;
+}
+
+/* True Staging Separator lines */
+.ts-divider {
+  height: 2px;
+  background: var(--color-black);
+  width: 100%;
+  margin: var(--space-12) 0;
+}
+
+/* Base structural classes */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.section {
+  padding: var(--space-20) 0;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-family-serif);
+  color: var(--color-peach);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  margin-bottom: var(--space-6);
+}
+
+.section-title {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-5xl);
+  font-weight: 400;
+  color: var(--color-black);
+  line-height: 1.1;
+  margin-bottom: var(--space-6);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+/* ===== TRUE STAGING STYLE BUTTONS ===== */
+.ts-btn {
+  background: transparent;
+  border: none;
+  border-radius: 80px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  position: relative;
+  text-decoration: none;
+  z-index: 1;
+  overflow: hidden;
+  font-family: var(--font-family-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.ts-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: var(--color-peach);
+  transition: height 0.4s cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  z-index: -1;
+  border-radius: 50% 50% 0 0;
+}
+
+.ts-btn:hover::before {
+  height: 150%;
+  border-radius: 0;
+}
+
+.ts-btn--fill {
+  color: var(--color-cream);
+  background-color: var(--color-black);
+  border: 1px solid var(--color-black);
+}
+
+.ts-btn--fill:hover {
+  color: var(--color-black);
+}
+
+.ts-btn--outline {
+  color: var(--color-black);
+  background-color: transparent;
+  border: 1px solid var(--color-black);
+}
+
+.ts-btn--outline:hover {
+  color: var(--color-white);
+  border-color: var(--color-peach);
+}
+
+.btn-primary { 
+  display: none; /* Will replace across app to force usage of ts-btn */
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Quick utility overrides */
+.glass, .glass-dark {
+  background: var(--color-cream);
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  box-shadow: none;
+}
+
+/* Scrollbar matching cream */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-peach); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-peach-dark); }
+
+/* ==== Sign In Page Animations ==== */
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideRightIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0px);
+  }
+}
+
+@keyframes testimonialIn {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-element {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(10px);
+  animation: fadeSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateX(-20px);
+  animation: slideRightIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-testimonial {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(20px) scale(0.95);
+  animation: testimonialIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+.animate-delay-800 { animation-delay: 800ms; }
+.animate-delay-900 { animation-delay: 900ms; }
+.animate-delay-1000 { animation-delay: 1000ms; }
+.animate-delay-1200 { animation-delay: 1200ms; }
+.animate-delay-1400 { animation-delay: 1400ms; }
